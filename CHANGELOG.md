@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The README now says what the same-401 refusal hides and what it does not: it does not tell a caller which databases or hooks exist, and `/healthz` still lists them when `healthDetails` is on
+- The README says that a hook's tokens rotate the same way as the gateway tokens, with no refused delivery on the way
+
 ## 0.5.1
 
 - A reload checks the config in the new worker, with the code it has just read, instead of in the main process, which still runs the code it started with. Before, an upgrade together with a config that used a setting the upgrade added was always refused, so the new version could only be started with a restart. A config the new worker cannot use, a missing token included, is still refused with its reason, and the running worker keeps serving. Restart the service once after installing it, because a `SIGHUP` replaces the worker and not the main process, which is where this change is
